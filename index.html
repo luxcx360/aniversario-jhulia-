@@ -1,0 +1,265 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>feliz aniversário, jhulia ana !!</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root{
+      --bg:#0e1128; --grad1:#14193a; --grad2:#0b0f25;
+      --text:#f6f7ff; --muted:#aeb3ff; --accent:#7cf6d2; --border:#2b3160;
+      --play-green:#1ed760;
+      --progress-fill:#1ed760; --progress-fill-2:#23e070; --progress-bg:#23284a;
+    }
+    body{
+      font-family: Segoe UI, system-ui, -apple-system, Arial, sans-serif;
+      background: radial-gradient(1200px 680px at 8% 10%, var(--grad1) 0%, var(--bg) 40%, var(--grad2) 100%);
+      color:var(--text);
+      margin:0; min-height:100vh; display:grid; place-items:center; padding:16px;
+    }
+    .card{
+      background:#161a3aee; border:1px solid var(--border); border-radius:18px;
+      box-shadow:0 12px 38px rgba(0,0,0,.45); max-width:820px; width:min(820px,100%);
+      padding:22px; backdrop-filter: blur(8px) saturate(110%);
+    }
+    .confetti{ font-size:22px; margin-bottom:10px; transition: transform .2s; }
+
+    /* Controles nome/idade */
+    .controls{ display:flex; gap:10px; flex-wrap:wrap; justify-content:center; margin-bottom:16px; }
+    input,button{ padding:10px 12px; border-radius:10px; border:1px solid var(--border); background:#0f1330; color:var(--text); }
+    button{ cursor:pointer; border-color:#474fb0; }
+    button:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
+
+    /* Título com imagem ao lado */
+    .title-with-icon {
+      display: inline-flex;        /* alinhamento horizontal */
+      align-items: center;         /* centraliza verticalmente */
+      gap: 8px;                    /* espaço entre imagem e texto */
+      margin: 0 0 10px;
+      font-size: 2rem;
+    }
+    .title-icon {
+      width: 24px;                 /* tamanho pequeno */
+      height: 24px;
+      object-fit: cover;
+      border-radius: 6px;          /* cantos levemente arredondados */
+      box-shadow: 0 2px 6px rgba(0,0,0,.25);
+    }
+    @media (max-width: 480px){
+      .title-icon { width: 20px; height: 20px; }
+    }
+
+    .accent{ color:var(--accent); }
+    .muted{ color:var(--muted); }
+
+    /* Player */
+    .player{
+      margin-top:16px; display:grid; grid-template-columns:120px 1fr; gap:16px; align-items:center;
+      background:#101537; border:1px solid var(--border); border-radius:16px; padding:14px;
+      box-shadow:0 10px 24px rgba(0,0,0,.35);
+    }
+    .cover{ width:120px; height:120px; border-radius:12px; overflow:hidden; background:#000;
+            display:flex; align-items:center; justify-content:center; box-shadow:0 14px 28px rgba(0,0,0,.45); }
+    .cover img{ width:100%; height:100%; object-fit:cover; display:block; }
+    .meta{ display:grid; gap:8px; grid-template-rows:auto auto auto; }
+    .track-title{ margin:0; font-size:1.15rem; font-weight:600; }
+    .track-artist{ margin:0; color:var(--muted); font-size:.95rem; }
+    .playrow{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+    .btn-play{
+      background:var(--play-green); color:#0a0a0a; border:1px solid #1db954; font-weight:700;
+      padding:10px 14px; border-radius:999px; box-shadow:0 8px 22px rgba(30,217,96,.25);
+      transition: transform .08s ease, filter .15s ease;
+    }
+    .btn-play:hover{ filter: brightness(1.07); }
+    .btn-play:active{ transform: translateY(1px); }
+    .time{ font-variant-numeric: tabular-nums; color:var(--muted); font-size:.9rem; min-width:48px; text-align:center; }
+
+    .range{ -webkit-appearance:none; appearance:none; height:8px; width:100%; border-radius:999px; outline:none; cursor:pointer; background: var(--progress-bg); }
+    .range::-webkit-slider-thumb{ -webkit-appearance:none; width:16px; height:16px; border-radius:50%; background:#fff; border:2px solid var(--play-green); box-shadow:0 0 0 5px rgba(30,215,96,.15); }
+    .range::-moz-range-thumb{ width:16px; height:16px; border-radius:50%; background:#fff; border:2px solid var(--play-green); }
+    .progress-colored{ background: linear-gradient(90deg, var(--progress-fill), var(--progress-fill-2)) 0 / 0% 100% no-repeat, var(--progress-bg); transition: background-size .08s linear; }
+
+    .volrow{ display:flex; align-items:center; gap:10px; } .volrow .range{ width:140px; height:8px; }
+
+    .status{ margin-top:10px; color:var(--muted); font-size:.92rem; }
+    .status.error{ color:#ffb3b3; }
+
+    @media (max-width:700px){ .player{ grid-template-columns:1fr; } .cover{ margin:0 auto; } }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="confetti">🎉🎊✨</div>
+
+    <!-- Nome e idade -->
+    <div class="controls">
+      <input id="nomeInput" type="text" placeholder="pfv insira seu nome" aria-label="Nome do aniversariante" />
+      <input id="idadeInput" type="number" min="1" placeholder="idade !! (spoiler: agr é 2)" aria-label="Idade (opcional)" />
+      <button id="btnCelebrar">🎂 celebrar (apenas vai aparecer outras palavrinhas) </button>
+    </div>
+
+    <!-- Título com imagem pequena ao lado -->
+    <h1 class="title-with-icon">
+      feliz aniversário, <span id="nomeSpan" class="accent">gatinha</span>! 🎂
+    </h1>
+
+    <p class="muted">espero que seu dia esteja sendo especial, você merece dias perfeitos</p>
+
+    <!-- PLAYER -->
+    <section class="player" aria-label="Player de música">
+      <div class="cover" aria-label="Capa do álbum">
+        <img id="coverImg" alt="Capa do álbum">
+      </div>
+
+      <div class="meta">
+        <div>
+          <p id="trackTitle" class="track-title">uma vez comentamos sobre essa, às vezes sinto que neva na praia quando conversamos</p>
+          <p id="trackArtist" class="track-artist">snow on the beach - taylor swift (só vc me faz escutar taylor) </p>
+        </div>
+
+        <div class="playrow">
+          <button id="btnPlay" class="btn-play" title="Espaço: Play/Pause">▶️ reproduzir</button>
+          <span id="timeCurrent" class="time">0:00</span>
+          <input id="seekBar" class="range progress-colored" type="range" min="0" max="100" value="0" step="0.1" aria-label="Progresso">
+          <span id="timeTotal" class="time">0:00</span>
+        </div>
+
+        <div class="volrow">
+          <span>🔊 volume</span>
+          <input id="volBar" class="range" type="range" min="0" max="1" step="0.01" value="0.85" aria-label="Volume">
+        </div>
+      </div>
+    </section>
+
+    <p id="idadeMsg" class="muted" style="margin-top:10px;"></p>
+    <div id="status" class="status">Pronto</div>
+  </div>
+
+  <!-- Áudio -->
+  <audio id="player" preload="metadata"></audio>
+
+  <script defer>
+    // === Ajuste os nomes dos arquivos aqui (mesma pasta do index.html) ===
+    const AUDIO_FILE = 'musica.mp3';   // troque para 'musica1.mp3' se for esse o nome
+    const COVER_FILE = 'capa.jpg';     // ou 'capa.png'
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // Referências
+      const audio = document.getElementById('player');
+      const btnPlay = document.getElementById('btnPlay');
+      const seekBar = document.getElementById('seekBar');
+      const volBar = document.getElementById('volBar');
+      const timeCurrent = document.getElementById('timeCurrent');
+      const timeTotal = document.getElementById('timeTotal');
+      const coverImg = document.getElementById('coverImg');
+      const statusEl = document.getElementById('status');
+
+      const btnCelebrar = document.getElementById('btnCelebrar');
+      const nomeInput = document.getElementById('nomeInput');
+      const idadeInput = document.getElementById('idadeInput');
+      const nomeSpan = document.getElementById('nomeSpan');
+      const idadeMsg = document.getElementById('idadeMsg');
+      const confetti = document.querySelector('.confetti');
+
+      // Arquivos
+      audio.src = AUDIO_FILE;
+      coverImg.src = COVER_FILE;
+
+      // Fallback da capa (se não existir)
+      coverImg.addEventListener('error', () => {
+        coverImg.style.display = 'none';
+        const placeholder = document.createElement('div');
+        placeholder.style.width = '100%';
+        placeholder.style.height = '100%';
+        placeholder.style.display = 'grid';
+        placeholder.style.placeItems = 'center';
+        placeholder.style.color = '#fff';
+        placeholder.style.font = '600 14px Segoe UI, Arial, sans-serif';
+        placeholder.textContent = 'Sem capa';
+        coverImg.parentElement.appendChild(placeholder);
+      });
+
+      // Celebrar (nome e idade)
+      btnCelebrar.addEventListener('click', () => {
+        const nome = nomeInput.value.trim();
+        const idade = idadeInput.value.trim();
+        nomeSpan.textContent = nome || 'Amiga(o)';
+        idadeMsg.textContent =
+          (idade && Number(idade) > 0)
+            ? `espero que ${idade} anos venham com novas histórias e que eu faça parte de algumas, vc é divertida, gosto muito das suas conversas e das suas músicas. obrigada por me fazer escutar joji e por assistir filmes comigo, conhecer vc fez meu ano ser mais leve porque suas conversas são leves, vc é especial e me deixou encantada até pela cor do seu cabelo. pfv, aceite flores virtuais, se dependesse de mim vc receberia flores todos os dias, apesar de ser brega mas eu aceito ser brega se for com vc. 💐`
+            : '';
+        confetti.style.transform = 'scale(1.2)';
+        setTimeout(() => confetti.style.transform = 'scale(1)', 300);
+      });
+
+      // Player
+      const fmtTime = (s) => {
+        if (!isFinite(s)) return '0:00';
+        const m = Math.floor(s/60), sec = Math.floor(s%60).toString().padStart(2,'0');
+        return `${m}:${sec}`;
+      };
+      const paintProgress = (percent) => {
+        const pct = Math.max(0, Math.min(100, percent));
+        seekBar.style.background = `
+          linear-gradient(90deg, var(--progress-fill), var(--progress-fill-2)) 0 / ${pct}% 100% no-repeat,
+          var(--progress-bg)
+        `;
+      };
+      paintProgress(0);
+
+      audio.addEventListener('loadedmetadata', () => {
+        timeTotal.textContent = fmtTime(audio.duration);
+        statusEl.textContent = 'Pronto';
+        statusEl.classList.remove('error');
+      });
+      audio.addEventListener('error', () => {
+        statusEl.textContent = `Não foi possível carregar o áudio: ${AUDIO_FILE}`;
+        statusEl.classList.add('error');
+        console.error('Falha ao carregar:', audio.src);
+      });
+
+      function playPause(){
+        audio.load();
+        audio.play()
+          .then(() => {
+            btnPlay.textContent = '⏸️ Pausar';
+            statusEl.textContent = 'Tocando';
+            statusEl.classList.remove('error');
+          })
+          .catch(err => {
+            statusEl.textContent = 'Clique novamente para tocar';
+            console.warn('play() falhou:', err);
+          });
+      }
+      btnPlay.addEventListener('click', () => {
+        if (audio.paused) playPause();
+        else { audio.pause(); btnPlay.textContent = '▶️ Reproduzir'; statusEl.textContent = 'Pausado'; }
+      });
+
+      audio.addEventListener('timeupdate', () => {
+        if (!isFinite(audio.duration)) return;
+        const percent = (audio.currentTime / audio.duration) * 100;
+        seekBar.value = percent;
+        timeCurrent.textContent = fmtTime(audio.currentTime);
+        paintProgress(percent);
+      });
+
+      seekBar.addEventListener('input', () => { paintProgress(parseFloat(seekBar.value)); });
+      seekBar.addEventListener('change', () => {
+        if (!isFinite(audio.duration)) return;
+        const pct = parseFloat(seekBar.value) / 100;
+        audio.currentTime = pct * audio.duration;
+      });
+
+      volBar.addEventListener('input', () => { audio.volume = parseFloat(volBar.value); });
+      audio.volume = parseFloat(volBar.value);
+
+      // Espaço = Play/Pause
+      document.addEventListener('keydown', (e) => {
+        if (e.code === 'Space') { e.preventDefault(); btnPlay.click(); }
+      });
+    });
+  </script>
+</body>
+</html>
